@@ -19,40 +19,46 @@ import shutil
 import sys
 from pathlib import Path
 
-# ---------- 1. 读命令行参数 ----------
-parser = argparse.ArgumentParser(description="rename files in src and copy in to dst folder")
-parser.add_argument("src",help="src folder")
-parser.add_argument("dst",help="destination folder")
-parser.add_argument('--prefix',help="prefix of new file, default = src")
-parser.add_argument('--start',type=int,default=0,help="first index number in new files")
-args = parser.parse_args()
 
-src_folder = Path(args.src)
+def main():
+    # ---------- 1. 读命令行参数 ----------
+    parser = argparse.ArgumentParser(description="rename files in src and copy in to dst folder")
+    parser.add_argument("src",help="src folder")
+    parser.add_argument("dst",help="destination folder")
+    parser.add_argument('--prefix',help="prefix of new file, default = src")
+    parser.add_argument('--start',type=int,default=0,help="first index number in new files")
+    args = parser.parse_args()
 
-# 没给 --prefix 时，用源文件夹的名字（sample_data/raw/bag_a → bag_a）
-if args.prefix is None:
-    args.prefix = src_folder.name
+    src_folder = Path(args.src)
 
-# ---------- 2. 找出所有图片 ----------
-# png 和 jpg 都要；必须排序，否则 glob 返回的顺序是乱的，编号就和原来的帧顺序对不上
-files = sorted(list(src_folder.glob("*" + ".jpg")) + list(src_folder.glob("*" + ".png")) )
+    # 没给 --prefix 时，用源文件夹的名字（sample_data/raw/bag_a → bag_a）
+    if args.prefix is None:
+        args.prefix = src_folder.name
 
-# ---------- 3. 先检查，一个文件都不动 ----------
-# 放在复制之前：要么全部复制，要么一个都不复制，不会留下复制了一半的文件夹
-# 这里算新名字的两行和第 4 部分重复，打包时会整理成函数
-for i, f in enumerate(files, start=args.start):
-    new_name = f"{args.prefix}_{i:06d}{f.suffix}"     # 例：bag_a_000005.png
-    new_path = Path(args.dst) / new_name
-    if new_path.exists() or new_path.with_suffix('.txt').exists():
-        sys.exit(f"路径{new_path}或{new_path.with_suffix('.txt')}已存在")
+    # ---------- 2. 找出所有图片 ----------
+    # png 和 jpg 都要；必须排序，否则 glob 返回的顺序是乱的，编号就和原来的帧顺序对不上
+    files = sorted(list(src_folder.glob("*" + ".jpg")) + list(src_folder.glob("*" + ".png")) )
 
-# ---------- 4. 复制 ----------
-Path(args.dst).mkdir(parents=True, exist_ok=True)     # 目标文件夹不存在就新建，已存在也不报错
-for i, f in enumerate(files, start=args.start):       # f 是这一张图；i 只是新编号，不能拿来当 files 的下标
-    label = f.with_suffix(".txt")                      # 同名标签：frame_000003.png → frame_000003.txt
-    new_name = f"{args.prefix}_{i:06d}{f.suffix}"
-    new_path = Path(args.dst) / new_name
-    shutil.copy2(f, new_path)                          # copy2 连修改时间一起复制
-    if label.exists():                                 # 有的帧没标注，没有 .txt 就只复制图片
-        shutil.copy2(label, new_path.with_suffix('.txt'))
-    print(f"{f} -> {new_path}  标签：{label.exists()}")
+    # ---------- 3. 先检查，一个文件都不动 ----------
+    # 放在复制之前：要么全部复制，要么一个都不复制，不会留下复制了一半的文件夹
+    # 这里算新名字的两行和第 4 部分重复，打包时会整理成函数
+    for i, f in enumerate(files, start=args.start):
+        new_name = f"{args.prefix}_{i:06d}{f.suffix}"     # 例：bag_a_000005.png
+        new_path = Path(args.dst) / new_name
+        if new_path.exists() or new_path.with_suffix('.txt').exists():
+            sys.exit(f"路径{new_path}或{new_path.with_suffix('.txt')}已存在")
+
+    # ---------- 4. 复制 ----------
+    Path(args.dst).mkdir(parents=True, exist_ok=True)     # 目标文件夹不存在就新建，已存在也不报错
+    for i, f in enumerate(files, start=args.start):       # f 是这一张图；i 只是新编号，不能拿来当 files 的下标
+        label = f.with_suffix(".txt")                      # 同名标签：frame_000003.png → frame_000003.txt
+        new_name = f"{args.prefix}_{i:06d}{f.suffix}"
+        new_path = Path(args.dst) / new_name
+        shutil.copy2(f, new_path)                          # copy2 连修改时间一起复制
+        if label.exists():                                 # 有的帧没标注，没有 .txt 就只复制图片
+            shutil.copy2(label, new_path.with_suffix('.txt'))
+        print(f"{f} -> {new_path}  标签：{label.exists()}")
+
+
+if __name__ == "__main__":
+    main()
