@@ -5,6 +5,7 @@ sample_data/
   raw/bag_b/frame_000000.jpg ...   mixed sizes, file names collide with bag_a
   flight.mp4                       a short video with long near-static stretches
 """
+
 from pathlib import Path
 
 import cv2
@@ -24,7 +25,9 @@ def draw_frame(w, h, t):
         x, y = int(rng.integers(0, w - bw)), int(rng.integers(0, h - bh))
         color = [(0, 0, 255), (0, 255, 0), (255, 0, 0)][cls]
         cv2.rectangle(img, (x, y), (x + bw, y + bh), color, -1)
-        boxes.append(f"{cls} {(x + bw / 2) / w:.6f} {(y + bh / 2) / h:.6f} {bw / w:.6f} {bh / h:.6f}")
+        boxes.append(
+            f"{cls} {(x + bw / 2) / w:.6f} {(y + bh / 2) / h:.6f} {bw / w:.6f} {bh / h:.6f}"
+        )
     return img, boxes
 
 
