@@ -13,38 +13,9 @@ None of the tools move, delete or overwrite files: they only copy, and they chec
 
 Built step by step as part of a learning plan.
 
-## Install
-
-Tested on Ubuntu 20.04, Python 3.8, numpy 1.24, opencv-python-headless 5.1.
-
-```bash
-git clone https://github.com/FelixKrullPlus/py-dataset-tool.git
-cd py-dataset-tool
-python3 -m venv .venv
-.venv/bin/pip install -U pip "setuptools>=64"   # a new venv's pip/setuptools are too old for pyproject.toml
-.venv/bin/pip install -e .                  # editable: code changes take effect without reinstalling
-.venv/bin/python scripts/make_sample_data.py   # optional: fake data in sample_data/
-```
-
-This puts `ds-rename`, `ds-stats`, `ds-extract` and `ds-split` in `.venv/bin/`. To call them by name, either activate the venv in the current shell:
-
-```bash
-source .venv/bin/activate     # undo with: deactivate
-```
-
-or link them into a folder that is already on your `PATH`, so they work in every shell without activating:
-
-```bash
-for c in rename stats extract split; do
-    ln -s "$PWD/.venv/bin/ds-$c" ~/.local/bin/ds-$c
-done
-```
-
-The links keep working after code changes. They break if the project folder is moved.
-
 ## Usage
 
-The examples use the fake data from `scripts/make_sample_data.py`. Output messages are in Chinese.
+The examples use the fake data from `scripts/make_sample_data.py` (see [Install](#install)). Output messages are in Chinese.
 
 ### ds-rename
 
@@ -108,6 +79,35 @@ val20张(带标签19张)
 The same seed gives the same split on any machine. Sorting first matters because `glob` order depends on the file system. A fixed split keeps validation images out of training across runs, and lets results from different runs be compared.
 
 If `out/train` or `out/val` already exists, nothing is copied. Otherwise a run with a different seed could leave old files behind, and the same image could end up in both sets.
+
+## Install
+
+Tested on Ubuntu 20.04, Python 3.8, numpy 1.24, opencv-python-headless 5.1.
+
+```bash
+git clone https://github.com/FelixKrullPlus/py-dataset-tool.git
+cd py-dataset-tool
+python3 -m venv .venv
+.venv/bin/pip install -U pip "setuptools>=64"   # a new venv's pip/setuptools are too old for pyproject.toml
+.venv/bin/pip install -e .                  # editable: code changes take effect without reinstalling
+.venv/bin/python scripts/make_sample_data.py   # optional: fake data in sample_data/
+```
+
+This puts `ds-rename`, `ds-stats`, `ds-extract` and `ds-split` in `.venv/bin/`. To call them by name, either activate the venv in the current shell:
+
+```bash
+source .venv/bin/activate     # undo with: deactivate
+```
+
+or link them into a folder that is already on your `PATH`, so they work in every shell without activating:
+
+```bash
+for c in rename stats extract split; do
+    ln -s "$PWD/.venv/bin/ds-$c" ~/.local/bin/ds-$c
+done
+```
+
+The links keep working after code changes. They break if the project folder is moved.
 
 ## Known issues
 - Only `.jpg` and `.png` directly inside the input folder are read (no subfolders).
