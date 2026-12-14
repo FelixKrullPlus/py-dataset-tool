@@ -25,6 +25,9 @@ def main():
     parser.add_argument("video",help="视频路径")
     parser.add_argument("out",help="输出文件夹")
     parser.add_argument("--every",type=int,default=10,help="隔多少帧抽一次")
+    # 用 MAE（每个像素平均相差几个灰度级，0～255）而不是 MSE：和灰度级同单位，阈值好理解。
+    # 默认 1.0 是在 sample_data/flight.mp4（脚本生成的视频）上测的：0.5～2.0 结果相同（存 28 跳 32），5.0 起会误删真变化的帧。
+    # 没在真实相机视频上验证过：传感器噪声本身可能就有 1～3 级，那时 1.0 偏小、去重失效，需要调大。
     parser.add_argument("--thresh",type=float,default=1.0,help="MAE方法下判断帧重复的阈值")
     args = parser.parse_args()
 
