@@ -14,17 +14,18 @@ YOLO 标签格式：和图片同名的 .txt，一行一个框：
 """
 
 import argparse
-import sys
-import cv2
 from collections import Counter
 from pathlib import Path
+
+import cv2
 
 
 def main():
     # ---------- 1. 读命令行参数 ----------
     parser = argparse.ArgumentParser(description="统计图片尺寸及标签")
     parser.add_argument("folder", help="目标文件夹")
-    # 标签里只有编号；编号对应什么名字记在 classes.txt 里（第 0 行是 0 号）。不给就打印编号
+    # 标签里只有编号；编号对应什么名字记在 classes.txt 里（第 0 行是 0 号）。
+    # 不给就打印编号
     parser.add_argument("--classes", help="分类文件的路径，一行一个类名")
     args = parser.parse_args()
 
@@ -59,7 +60,8 @@ def main():
         if not label.exists():
             missing_count += 1
         else:
-            # 只有标签存在时才能读；read_text 读出整个文件，splitlines 按行切成列表，一行一个框
+            # 只有标签存在时才能读；read_text 读出整个文件，
+            # splitlines 按行切成列表，一行一个框
             lines = label.read_text().splitlines()
             if len(lines) == 0:
                 empty_count += 1

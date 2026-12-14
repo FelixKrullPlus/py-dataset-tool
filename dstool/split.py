@@ -4,10 +4,12 @@
 直接按顺序切会让 train 几乎全是 bag_a、val 全是 bag_b，所以要先打乱再切。
 
 为什么要固定种子，还要先排序：
-    - 每次划分不一样的话，上次在 val 的图这次可能进了 train，模型等于提前看过考题（数据泄漏），
-      val 分数虚高；而且改了参数后分数变了，也分不清是参数的作用还是 val 换了。
-    - 种子固定的是“怎么洗牌”，sorted 固定的是“洗牌前的初始顺序”。glob 的顺序由文件系统决定，
-      换一台电脑可能不同；两个都固定，任何电脑上的划分结果都一样。
+    - 每次划分不一样的话，上次在 val 的图这次可能进了 train，
+      模型等于提前看过考题（数据泄漏），val 分数虚高；
+      而且改了参数后分数变了，也分不清是参数的作用还是 val 换了。
+    - 种子固定的是“怎么洗牌”，sorted 固定的是“洗牌前的初始顺序”。
+      glob 的顺序由文件系统决定，换一台电脑可能不同；
+      两个都固定，任何电脑上的划分结果都一样。
 
 用法：
     ds-split sample_data/merged sample_data/out
@@ -16,8 +18,9 @@
 
 安全规则：
     - 只复制，不移动；文件名保持原名，方便查到每张图的来源。
-    - 只要 out/train 或 out/val 有一个已经存在，就一张都不复制，直接报错退出（退出码 1）。
-      否则换了种子再输出到同一个目录，旧文件留在那里，同一张图可能同时出现在 train 和 val 里。
+    - 只要 out/train 或 out/val 有一个已经存在，就一张都不复制，
+      直接报错退出（退出码 1）。否则换了种子再输出到同一个目录，旧文件留在那里，
+      同一张图可能同时出现在 train 和 val 里。
 """
 
 import argparse
@@ -54,9 +57,10 @@ def main():
     splits = [("train", train_files), ("val", val_files)]
 
     # ---------- 3. 先全部检查，一个文件都不动 ----------
-    # 必须是单独的循环、放在复制前面：如果写进复制循环里，会先复制完 train 才查到 val 已存在，
+    # 必须是单独的循环、放在复制前面：如果写进复制循环里，
+    # 会先复制完 train 才查到 val 已存在，
     # sys.exit 只能停下来，撤销不了已经复制的 train，会留下做了一半的输出
-    for split_name, split_files in splits:
+    for split_name, _ in splits:
         split_dir = Path(args.out) / split_name
         if split_dir.exists():
             sys.exit(f"目录{split_dir}已存在")

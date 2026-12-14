@@ -23,3 +23,8 @@ dev = ["ruff"]                   # 开发时才要的工具：pip install -e ".[
 [tool.ruff]
 target-version = "py38"          # 按 Python 3.8 的语法来检查/格式化（ruff 默认更新）
 line-length = 88                 # 默认值，写出来让人一眼看到
+
+[tool.ruff.lint]
+# E/W 风格错误  F 真错误(没用的 import、未定义的名字)  I import 排序
+# B 常见 bug 写法  SIM 可以写得更简单的地方
+select = ["E", "F", "W", "I", "B", "SIM"]

@@ -4,10 +4,10 @@
 改成 <前缀>_<6 位编号> 以后，每张图都有唯一的名字，标签 .txt 跟着图片一起改名。
 
 用法：
-    python dstool/rename.py sample_data/raw/bag_a sample_data/merged
+    ds-rename sample_data/raw/bag_a sample_data/merged
     → sample_data/merged/bag_a_000000.png + bag_a_000000.txt ...
 
-    python dstool/rename.py sample_data/raw/bag_b sample_data/merged --prefix sim --start 60
+    ds-rename sample_data/raw/bag_b sample_data/merged --prefix sim --start 60
     → sim_000060.jpg ...（两批用同一个前缀时，用 --start 错开编号）
 
 安全规则：

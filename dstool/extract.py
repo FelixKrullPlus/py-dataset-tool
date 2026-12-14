@@ -15,9 +15,10 @@
 """
 
 import argparse
-import numpy as np
-import cv2 as cv
 from pathlib import Path
+
+import cv2 as cv
+import numpy as np
 
 
 def main():
@@ -26,9 +27,12 @@ def main():
     parser.add_argument("video", help="视频路径")
     parser.add_argument("out", help="输出文件夹")
     parser.add_argument("--every", type=int, default=10, help="隔多少帧抽一次")
-    # 用 MAE（每个像素平均相差几个灰度级，0～255）而不是 MSE：和灰度级同单位，阈值好理解。
-    # 默认 1.0 是在 sample_data/flight.mp4（脚本生成的视频）上测的：0.5～2.0 结果相同（存 28 跳 32），5.0 起会误删真变化的帧。
-    # 没在真实相机视频上验证过：传感器噪声本身可能就有 1～3 级，那时 1.0 偏小、去重失效，需要调大。
+    # 用 MAE（每个像素平均相差几个灰度级，0～255）而不是 MSE：
+    # 和灰度级同单位，阈值好理解。
+    # 默认 1.0 是在 sample_data/flight.mp4（脚本生成的视频）上测的：
+    # 0.5～2.0 结果相同（存 28 跳 32），5.0 起会误删真变化的帧。
+    # 没在真实相机视频上验证过：传感器噪声本身可能就有 1～3 级，
+    # 那时 1.0 偏小、去重失效，需要调大。
     parser.add_argument(
         "--thresh", type=float, default=1.0, help="MAE方法下判断帧重复的阈值"
     )
@@ -52,13 +56,15 @@ def main():
         if not ok:
             break  # break 之后 frame 是 None，不能再用
         count += 1
-        # 每 every 帧取一张。count 从 1 开始数，用 count-1 得到 0 起的帧号：0、10、…、590
+        # 每 every 帧取一张。count 从 1 开始数，
+        # 用 count-1 得到 0 起的帧号：0、10、…、590
         # 括号不能省：% 比 - 优先级高，count-1%n 会算成 count-(1%n)
         if (count - 1) % (args.every) == 0:
             # uint8 只能存 0～255，相减会回绕（10-20 → 246），先转成能存负数的 int16
             frame_astype = frame.astype(np.int16)
             # 第一张直接保存；之后和上一张保存的帧算 MAE，大于阈值才算“画面变了”
-            # 判断 None 必须用 is None：lastsaved 是数组时，== None 会逐元素比较，配合 or 报 ValueError
+            # 判断 None 必须用 is None：lastsaved 是数组时，
+            # == None 会逐元素比较，配合 or 报 ValueError
             if (
                 lastsaved is None
                 or np.abs(frame_astype - lastsaved).mean() > args.thresh

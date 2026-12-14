@@ -26,7 +26,7 @@ def draw_frame(w, h, t):
         color = [(0, 0, 255), (0, 255, 0), (255, 0, 0)][cls]
         cv2.rectangle(img, (x, y), (x + bw, y + bh), color, -1)
         boxes.append(
-            f"{cls} {(x + bw / 2) / w:.6f} {(y + bh / 2) / h:.6f} {bw / w:.6f} {bh / h:.6f}"
+            f"{cls} {(x + bw / 2) / w:.6f} {(y + bh / 2) / h:.6f} {bw / w:.6f} {bh / h:.6f}"  # noqa: E501
         )
     return img, boxes
 
