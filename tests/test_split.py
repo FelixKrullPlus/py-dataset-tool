@@ -5,6 +5,8 @@ split 不读图片内容，只复制文件，所以测试里用空文件假装�
 
 import sys
 
+import pytest
+
 from dstool import split
 
 
@@ -56,3 +58,13 @@ def test_same_seed_divide_same_outcome_in_two_runs(tmp_path, monkeypatch):
     val1 = names(out1 / "val")
     val2 = names(out2 / "val")
     assert val1 == val2
+
+
+def test_while_outdir_exits_split_exits_none_file_copied(tmp_path, monkeypatch):
+    src = make_dataset(tmp_path / "data", 50)
+    out = tmp_path / "out"
+    (out / "train").mkdir(parents=True)
+
+    with pytest.raises(SystemExit):
+        run_split(monkeypatch, src, out)
+    assert not (out / "val").exists()
