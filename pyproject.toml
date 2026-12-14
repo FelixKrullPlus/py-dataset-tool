@@ -16,3 +16,10 @@ ds-stats = "dstool.stats:main"
 
 [tool.setuptools]
 packages = ["dstool"]
+
+[project.optional-dependencies]
+dev = ["ruff"]                   # 开发时才要的工具：pip install -e ".[dev]"
+
+[tool.ruff]
+target-version = "py38"          # 按 Python 3.8 的语法来检查/格式化（ruff 默认更新）
+line-length = 88                 # 默认值，写出来让人一眼看到
