@@ -3,3 +3,6 @@ sample_data/
 __pycache__/
 *.egg-info/
 playground/
+.coverage
+htmlcov/
+.pytest_cache/
