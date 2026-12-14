@@ -1,0 +1,21 @@
+# 每次 git commit 之前自动运行下面这些检查；任何一个失败，提交就被拒绝。
+# 第一次使用：pre-commit install（把钩子装进 .git/hooks/）
+# 手动对所有文件跑一遍：pre-commit run --all-files
+repos:
+  # ruff 官方提供的钩子；rev 和 .venv 里的 ruff 版本保持一致
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check       # lint；--fix：能自动修的直接修好
+        args: [--fix]
+      - id: ruff-format      # 格式化
+
+  # 项目自己的命令：用 .venv 里的 pytest 跑测试
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: .venv/bin/pytest -q
+        language: system
+        pass_filenames: false   # 不把改动的文件名传给 pytest，每次跑全部测试
+        types: [python]         # 只有提交里有 .py 文件时才跑
