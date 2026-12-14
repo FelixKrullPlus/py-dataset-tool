@@ -43,3 +43,16 @@ def test_train_and_val_do_not_overlap(tmp_path, monkeypatch):
     val = names(out / "val")
     assert train & val == set()  # 没有同一张图（否则就是数据泄漏）
     assert train | val == names(src)  # 合起来正好是原来那 50 张，一张不少
+
+
+def test_same_seed_divide_same_outcome_in_two_runs(tmp_path, monkeypatch):
+    src = make_dataset(tmp_path / "data", 50)
+    out1 = tmp_path / "out1"
+    out2 = tmp_path / "out2"
+
+    run_split(monkeypatch, src, out1)
+    run_split(monkeypatch, src, out2)
+
+    val1 = names(out1 / "val")
+    val2 = names(out2 / "val")
+    assert val1 == val2
