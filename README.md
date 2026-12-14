@@ -1,5 +1,7 @@
 # py-dataset-tool
 
+[![CI](https://github.com/FelixKrullPlus/py-dataset-tool/actions/workflows/ci.yml/badge.svg)](https://github.com/FelixKrullPlus/py-dataset-tool/actions/workflows/ci.yml)
+
 Small command-line tools for preparing YOLO-style image datasets:
 
 | Command | What it does |

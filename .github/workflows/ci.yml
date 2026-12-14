@@ -10,13 +10,14 @@ jobs:
   check:
     runs-on: ubuntu-22.04
     strategy:
+      fail-fast: false   # 一个版本失败时，其余版本照样跑完，方便对比
       matrix:
         # 矩阵：同一套步骤，在两个 Python 版本上各跑一次
         # 3.8 是 pyproject 里写的最低版本（也是本机版本），3.12 看新版本有没有问题
         python-version: ["3.8", "3.12"]
     steps:
-      - uses: actions/checkout@v4              # 把仓库代码拉到这台机器上
-      - uses: actions/setup-python@v5          # 装指定版本的 Python
+      - uses: actions/checkout@v5              # 把仓库代码拉到这台机器上
+      - uses: actions/setup-python@v6          # 装指定版本的 Python
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install
