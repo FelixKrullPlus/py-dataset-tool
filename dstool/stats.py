@@ -63,6 +63,6 @@ if  args.classes is not None:
     for item, i in sorted(classes.items()):
         print(names[item], i)
 else:
-        print(f"框总数:{sum(classes.values())}\n")
-        for item, i in sorted(classes.items()):
-            print(item, i)
+    print(f"框总数:{sum(classes.values())}\n")
+    for item, i in sorted(classes.items()):
+        print(item, i)
